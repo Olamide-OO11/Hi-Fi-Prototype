@@ -1,52 +1,14 @@
-/* 
-   cooking.js | placeholder cooking page
-   Shows how a page receives data from a link:
-   recipe-book.js sends cooking.html?id=burger and we read the "id" back.
- */
 
+/* the Cooking screen:   One page, two "modes" decided by the recipe:
+     'steps' - one step at a time with a progress bar (ex: Spaghetti in the mid-fi)
+     'timers' -  every timer on one screen (Chicken and Rice in the mid-fi)
+   Extra stuff ssuch as timer-done alerts, optional voice commands, Meal Complete screen.
 
-/*
-const params   = new URLSearchParams(window.location.search);   // everything after the ?
-const recipeId = params.get('id');                               // e.g. 'burger'
-
-// find() returns the first recipe whose id matches, or undefined if none does
-const recipe = loadRecipes().find(function (item) {
-    return item.id === recipeId;
-});
-
-if (!recipe) {
-    document.getElementById('cooking-info').textContent = 'Recipe not found. Go back to the Recipe Book.';
-} else {
-    document.getElementById('cooking-title').textContent = recipe.title;
-    document.getElementById('cooking-info').textContent = recipe.steps.length + ' steps. The cooking screen is coming next.';
-
-    recipe.steps.forEach(function (step) {
-        let text = step.name || 'Untitled step';
-        if (formatTimer(step.timer)) text += ' (' + formatTimer(step.timer) + ')';
-        document.getElementById('cooking-steps').appendChild(makeEl('li', '', text));
-    });
-}
-*/
-
-
-
-
-
-
-
-/* =====================================================
-   cooking.js | the Cooking screen
-   One page, two "modes" decided by the recipe:
-     'steps'  -> one step at a time with a progress bar (Spaghetti in the mid-fi)
-     'timers' -> every timer on one screen (Chicken and Rice in the mid-fi)
-   Plus: timer-done alerts, optional voice commands, Meal Complete screen.
-
-   THE BIG IDEAS (read these first):
    1. STATE: a few variables hold everything that can change (timers, currentStep ...).
    2. render() draws the screen from that state. Change state, call render().
    3. A "tick" runs 4 times a second to check timers and update the clock text.
    4. Timers store an END TIME (a clock timestamp), not a number that counts down.
-   ===================================================== */
+ */
 
 
 /* ---------- 1. Load the recipe and settings ---------- */
