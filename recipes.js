@@ -101,7 +101,7 @@ function loadRecipes() {
 /* ---------- Small helpers ---------- */
 
 // Creates an element, optionally with a class and some text.
-// We use textContent (not innerHTML) for text so anything a user types
+// use textContent (not innerHTML) for text so anything a user types
 // is shown as plain text and can never run as code.
 function makeEl(tag, className, text) {
     const element = document.createElement(tag);
@@ -110,7 +110,7 @@ function makeEl(tag, className, text) {
     return element;
 }
 
-// Creates a Font Awesome icon, e.g. makeIcon('fa-solid fa-play')
+// Creates a Font Awesome icon, for example,  makeIcon('fa-solid fa-play')
 function makeIcon(classes) {
     const icon = makeEl('i', classes);
     icon.setAttribute('aria-hidden', 'true');   // decorative, so screen readers skip it
@@ -128,7 +128,6 @@ function formatTimer(timer) {
 }
 
 
-/* explain this - has to do with audio (KINDA CONFUSED ON THIS ONE FS */
 /* ---------- Settings (Alert Preferences + Voice Commands) ---------- */
 
 // Used by the Settings page and the Cooking page. Saved in localStorage like recipes.
