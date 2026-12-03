@@ -1,8 +1,6 @@
-/* =====================================================
-   settings.js | Settings page
-   Pattern: load saved settings -> show them in the form -> save on every change.
+/*     Settings page:  Pattern: load saved settings -> show them in the form -> save on every change.
    The Cooking page reads the same settings with loadSettings().
-   ===================================================== */
+    */
 
 const settings = loadSettings();
 
