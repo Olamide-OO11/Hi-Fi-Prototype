@@ -410,9 +410,7 @@ textarea {
 
 
 
-/* =====================================================
-   10. Cooking screens (cooking.html)
-   ===================================================== */
+/*    10. Cooking screens (cooking.html) */
 
 :root {
     --done-bg: #b5e06b;             /* light green for finished timers, banners and Meal Complete */
@@ -427,7 +425,7 @@ textarea {
     padding: 22px 12px 12px;
 }
 
-/* the global h1 style has a background band; here we switch it off */
+/* the global h1 style has a background band, where we switch it off */
 .cook-header h1 {
     flex: 1;
     margin: 0;
