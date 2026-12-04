@@ -103,6 +103,11 @@ function loadRecipes() {
 // Creates an element, optionally with a class and some text.
 // use textContent (not innerHTML) for text so anything a user types
 // is shown as plain text and can never run as code.
+
+//instewad of making sveral lines of JS code to create a new HTML element, we have this function that bundles them steps into one
+//takes classname and tag: div, span, button etc
+//const foodBadge = makeEl('span', 'food-badge', '10 min');    ====       <span class="food-badge">10 min</span> 
+
 function makeEl(tag, className, text) {
     const element = document.createElement(tag);
     if (className) element.className = className;
@@ -110,7 +115,7 @@ function makeEl(tag, className, text) {
     return element;
 }
 
-// Creates a Font Awesome icon, for example,  makeIcon('fa-solid fa-play')
+// Creates a Font Awesome icon instead od setting accessibility attributes every time for example,  makeIcon('fa-solid fa-play'), just reuses the above
 function makeIcon(classes) {
     const icon = makeEl('i', classes);
     icon.setAttribute('aria-hidden', 'true');   // decorative, so screen readers skip it
@@ -146,6 +151,7 @@ function loadSettings() {
     }
 }
 
+//saves the recipe list in the browser
 function saveSettings(settings) {
     localStorage.setItem(SETTINGS_KEY, JSON.stringify(settings));
 }
