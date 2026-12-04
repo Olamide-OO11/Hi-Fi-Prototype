@@ -18,7 +18,7 @@ const STORAGE_KEY = 'prepmate-recipes-v2';
 // { property: value, ... }, and the array [ ... ] is a list of them.
 const discoverRecipes = [
     { id: 'ramen',     title: 'Ramen',           minutes: 40, image: 'images/ramen.jpg' },
-    { id: 'meatballs', title: 'Meatballs',       minutes: 30, image: 'images/meatballs.jpg' },
+    { id: 'meatballs', title: 'Meatballs',       minutes: 30, image: 'images/meatballs.jpg' },{ id: 'meatballs', title: 'Meatballs',       minutes: 30, image: 'images/meatballs.jpg' },
     { id: 'salmon',    title: 'Salmon & Greens', minutes: 25, image: 'images/salmon.jpg' }
 ];
 
