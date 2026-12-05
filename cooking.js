@@ -25,6 +25,7 @@ const cookBody       = document.getElementById('cook-body');
 const cookTitle      = document.getElementById('cook-title');
 const alertBanner    = document.getElementById('alert-banner');
 const completeScreen = document.getElementById('complete-screen');
+const muteBtn        = document.getElementById('mute-btn');      // the speaker icon in the top area
 
 // If the recipe has no mode (older data), treat it as step-by-step
 const mode = recipe ? (recipe.mode || 'steps') : 'steps';
@@ -44,6 +45,7 @@ let voiceOn     = false;  // true while voice commands are actually listening
 let recognition = null;   // the browser's speech recogniser
 let finished    = false;
 let focusKey    = null;   // which button had keyboard focus (so we can give it back)
+let muted       = false; // true after mute is pressed 
 
 
 /* ---------- 3. Small helpers ---------- */
@@ -479,18 +481,40 @@ alertBanner.addEventListener('click', function () {
     dismissAlert();
 });
 
+
+// Every alarm sound goes through here, so muting stops them all in one place
+function sound(times) {
+    if (!muted) playBeep(times);
+}
+
+// builds with anew icon each tie instead of ediitng due to fontawesome swapping i for svg
+function updateMuteButton() {
+    muteBtn.innerHTML = '';
+    muteBtn.appendChild(makeIcon(muted ? 'fa-solid fa-volume-xmark' : 'fa-solid fa-volume-high'));
+    muteBtn.setAttribute('aria-pressed', muted);
+    muteBtn.setAttribute('aria-label', muted ? 'Unmute sounds' : 'Mute sounds');
+}
+
+muteBtn.addEventListener('click', function () {
+    prepareAudio();
+    muted = !muted;                  // flip true/false
+    updateMuteButton();
+});
+
+updateMuteButton();                  // draw the icon once when the page loads
+
 // The alert setting from the Settings page decides how noticeable it is
 function startAlarm() {
     if (settings.alert === 'quiet') return;                 // banner only, no sound
 
     if (settings.alert === 'medium') {
-        playBeep(2);                                        // two beeps, once
+        sound(2);                                        // two beeps, once
         return;
     }
 
     // loud: beeps and vibration repeat until the alert is dismissed
     function loudBurst() {
-        playBeep(3);
+        sound(3);                      // was playBeep  so mute can cover the alarms
         if (navigator.vibrate) navigator.vibrate([300, 150, 300]);
     }
     loudBurst();
@@ -576,6 +600,9 @@ function finishMeal() {
     if (recognition) { try { recognition.stop(); } catch (error) { /* ignore */ } }
 
     completeScreen.hidden = false;          // show the green Meal Complete screen
+    document.getElementById('return-link').focus();
+  // Celebration melody: skipped if muted, or if the alert setting is Quiet since that means no sound
+    if (!muted && settings.alert !== 'quiet') playCelebration();
     document.getElementById('return-link').focus();
 }
 
