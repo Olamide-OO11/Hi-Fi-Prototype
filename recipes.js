@@ -200,7 +200,7 @@ function playBeep(times) {
 }
 
 
-// Ta -da sound when mealis completed"ta-da" melody, played when a meal is completed.
+// Ta -da sound when mealis completedplayed when a meal is completed.
 // uses  Web Audio parts as playBeep but plays four different notes in a row instead of the same beep repeated.
 function playCelebration() {
     prepareAudio();
