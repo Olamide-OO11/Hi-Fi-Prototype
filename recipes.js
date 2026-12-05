@@ -100,13 +100,10 @@ function loadRecipes() {
 
 /* ---------- Small helpers ---------- */
 
-// Creates an element, optionally with a class and some text.
-// use textContent (not innerHTML) for text so anything a user types
-// is shown as plain text and can never run as code.
-
+// Creates an element, maybe with a class and some text. Even uses textContent (not innerHTML) for text so anything a user types is shown as plain text and can never run as code.
 //instewad of making sveral lines of JS code to create a new HTML element, we have this function that bundles them steps into one
 //takes classname and tag: div, span, button etc
-//const foodBadge = makeEl('span', 'food-badge', '10 min');    ====       <span class="food-badge">10 min</span> 
+//Ex: const foodBadge = makeEl('span', 'food-badge', '10 min');    ====       <span class="food-badge">10 min</span> 
 
 function makeEl(tag, className, text) {
     const element = document.createElement(tag);
@@ -135,9 +132,9 @@ function formatTimer(timer) {
 
 /* ---------- Settings (Alert Preferences + Voice Commands) ---------- */
 
-// Used by the Settings page and the Cooking page. Saved in localStorage like recipes.
-// Default alert is 'medium' (not 'quiet') because most think-aloud testers wanted an
-// audio cue when a timer finishes. Voice starts OFF because it needs microphone permission.
+// Used by the Settings the Cooking page. Saved in localStorage like recipes.
+// Default alert is 'medium' (not 'quiet') because most think-aloud testers wanted an audio cue when a timer finishes. 
+//Voice starts off because it needs microphone permission.
 const SETTINGS_KEY = 'prepmate-settings';
 const DEFAULT_SETTINGS = { alert: 'medium', voice: false };
 
@@ -151,19 +148,18 @@ function loadSettings() {
     }
 }
 
-//saves the recipe list in the browser
+//saves the recipe list in the browser(localStorafe is behind this)
 function saveSettings(settings) {
     localStorage.setItem(SETTINGS_KEY, JSON.stringify(settings));
 }
 
 
-/* ---------- Sound (no audio file needed) ---------- */
+/* -------- Sound (no audio file needed) ---------- */
+// The browser's Web Audio API can make a beep from code.
 
-// The browser's Web Audio API can make a beep from code. Browsers only allow sound
-// after the user has tapped something, so prepareAudio() is called from button clicks.
 let audioContext = null;
 
-function prepareAudio() {
+function prepareAudio() {   //so prepareAudio() is called from button clicks. since browsers only allow sound after user taps soemthing
     try {
         if (!audioContext) {
             audioContext = new (window.AudioContext || window.webkitAudioContext)();
@@ -184,7 +180,7 @@ function playBeep(times) {
     for (let i = 0; i < times; i++) {
         const oscillator = audioContext.createOscillator();   // makes the tone
         const volume = audioContext.createGain();             // controls how loud
-        oscillator.frequency.value = 880;                     // pitch in Hz
+        oscillator.frequency.value = 880;                     // pitch 
         volume.gain.value = 0.2;
         oscillator.connect(volume);
         volume.connect(audioContext.destination);             // out to the speakers
