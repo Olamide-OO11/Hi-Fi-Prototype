@@ -60,7 +60,7 @@ function addStepCard() {
                 <input type="number" class="timer-seconds" min="0" max="59" value="0" aria-label="Timer seconds"> sec
             </div>
         </label>
-      <!--Only shown when the option of cooking style is  "Multiple timers...etc" has been chosen
+      <!-- Only shown when the cooking style is "Multiple timers" -->
       <label class="timers-only" hidden>Starts at (minutes into the meal)
           <input type="number" class="step-start" min="0" value="0">
       </label>
