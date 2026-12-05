@@ -22,7 +22,7 @@ function getVisibleRecipes() {
     }
     if (currentFilter === 'recents') {
         return recipes
-            .filter(function (recipe) { return recipe.lastOpened; })        // only ones we have opened
+            .filter(function (recipe) { return recipe.lastOpened; })        //lastOpened (not null, which is false)
             .sort(function (a, b) { return b.lastOpened - a.lastOpened; }); // newest first
     }
     return recipes;
