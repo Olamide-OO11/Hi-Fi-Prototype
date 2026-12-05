@@ -17,9 +17,17 @@ const STORAGE_KEY = 'prepmate-recipes-v2';
 // Recipes shown on the Discover page. Each is an object:
 // { property: value, ... }, and the array [ ... ] is a list of them.
 const discoverRecipes = [
-    { id: 'ramen',     title: 'Ramen',           minutes: 40, image: 'images/ramen.jpg' },
-    { id: 'meatballs', title: 'Meatballs',       minutes: 30, image: 'images/meatballs.jpg' },{ id: 'meatballs', title: 'Meatballs',       minutes: 30, image: 'images/meatballs.jpg' },
-    { id: 'salmon',    title: 'Salmon & Greens', minutes: 25, image: 'images/salmon.jpg' }
+    { id: 'ramen',     title: 'Ramen',  minutes: 40, image: 'images/ramen.jpg' },
+    { id: 'meatballs', title: 'Meatballs',   minutes: 30, image: 'images/meatballs.jpg' },{ id: 'meatballs', title: 'Meatballs',       minutes: 30, image: 'images/meatballs.jpg' },
+    { id: 'salmon',  title: 'Salmon & Greens', minutes: 25, image: 'images/salmon.jpg' },
+    { id: 'spaghetti-bolognese', title: 'Spaghetti Bolognese', minutes: 45, image: 'images/spaghetti.jpg' },
+    { id: 'burger',    title: 'Burger',   minutes: 25, image: 'images/burger.jpg' },
+    { id: 'chicken-curry', title: 'Chicken Curry',   minutes: 45, image: 'images/chicken-curry.jpg' },
+    { id: 'beef-stir-fry', title: 'Beef Stir Fry',  minutes: 20, image: 'images/beef-stir-fry.jpg' },
+    { id: 'veggie-fajitas', title: 'Vegetable Fajitas',   minutes: 30, image: 'images/fajitas.jpg' },
+    { id: 'pancakes',   title: 'Pancakes',     minutes: 20, image: 'images/pancakes.jpg' },
+    { id: 'tomato-soup',title: 'Tomato Soup',    minutes: 35, image: 'images/tomato-soup.jpg' },
+    { id: 'chilli',     title: 'Chilli con Carne',    minutes: 50, image: 'images/chilli.jpg' }
 ];
 
 // Recipes already in the Recipe Book the first time the app opens.
@@ -189,4 +197,34 @@ function playBeep(times) {
         oscillator.start(startAt);
         oscillator.stop(startAt + 0.2);
     }
+}
+
+
+// Ta -da sound when mealis completed"ta-da" melody, played when a meal is completed.
+// uses  Web Audio parts as playBeep but plays four different notes in a row instead of the same beep repeated.
+function playCelebration() {
+    prepareAudio();
+    if (!audioContext) return;
+
+    // Pitches in Hz: C, E, G and a higher C (a C major chord played upwards) like a msucial chord
+    const notes = [523.25, 659.25, 783.99, 1046.5];
+
+    notes.forEach(function (frequency, i) {
+        const oscillator = audioContext.createOscillator();
+        const volume = audioContext.createGain();
+        oscillator.type = 'triangle';                         
+        oscillator.frequency.value = frequency;
+        oscillator.connect(volume);
+        volume.connect(audioContext.destination);
+
+        const startAt = audioContext.currentTime + i * 0.16;   // one note every 0.16 seconds
+        const length = (i === notes.length - 1) ? 0.7 : 0.25;  // hold the last note longer
+
+        // Fade each note out smoothly so it does not click or cut off sharply
+        volume.gain.setValueAtTime(0.25, startAt);
+        volume.gain.exponentialRampToValueAtTime(0.001, startAt + length);
+
+        oscillator.start(startAt);
+        oscillator.stop(startAt + length);
+    });
 }
