@@ -8,9 +8,11 @@
    PrepMate | style.css
    Sections: 1 Variables · 2 Base · 3 Headings & buttons
    4 Bottom nav · 5 Tabs · 6 Discover · 7 Add Recipe
-   8 Recipe Book · 9 Media queries
+   8 Recipe Book · 9 Media queries 10. Cooking screens
+    11. Settings page and the Cooking Style dropdown
    ===================================================== */
 
+/*set out colours root to know what's what */
 
 /* 1. Variables assignment (colour)
    Home for custom colour assignment- use them anywhere with var(--name). */
@@ -130,6 +132,7 @@ button,
     border-radius: 12px;
 }
 
+/* is below code needed, double check */
 .navibar i,
 .navibar svg {
     font-size: 20px;            
