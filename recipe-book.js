@@ -60,8 +60,7 @@ function buildCard(recipe) {
     const head = makeEl('div', 'book-card__head');
     head.appendChild(makeEl('span', '', recipe.title));
 
-    // Heart button: flips favourite, saves, redraws. The arrow function remembers
-    // which "recipe" it was created for (that is called a closure).
+    // Heart button: flips favourite, saves, redraws. The arrow function remembers which "recipe" it was created for - called closure).
     const heart = makeEl('button', 'heart-btn');
     heart.type = 'button';
     heart.setAttribute('aria-label', 'Favourite ' + recipe.title);
@@ -78,7 +77,8 @@ function buildCard(recipe) {
     const details = makeEl('div', 'recipe-details');
     details.hidden = true;
     if (recipe.description) details.appendChild(makeEl('p', '', recipe.description));
-    const stepList = makeEl('ol');
+   
+    const stepList = makeEl('ol');  //step construction here
     recipe.steps.forEach(function (step) {
         let text = step.name || 'Untitled step';
         if (formatTimer(step.timer)) text += ' (' + formatTimer(step.timer) + ')';
