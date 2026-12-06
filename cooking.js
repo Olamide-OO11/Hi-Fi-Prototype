@@ -189,9 +189,9 @@ function buildTimerCard(t) {
         controls.appendChild(adjust);
     } else {
         // Edit button is in the mid-fi but not built yet, so it is disabled for now
-        const edit = actionButton('icon-btn', 'edit', t.id, 'Edit timer (coming soon)', makeIcon('fa-regular fa-pen-to-square'));
-        edit.disabled = true;
-        controls.appendChild(edit);
+        //const edit = actionButton('icon-btn', 'edit', t.id, 'Edit timer (coming soon)', makeIcon('fa-regular fa-pen-to-square'));
+        //edit.disabled = true;
+        //controls.appendChild(edit);
     }
 
     controls.appendChild(actionButton('icon-btn', 'reset', t.id, 'Reset timer', makeIcon('fa-solid fa-rotate-right')));
