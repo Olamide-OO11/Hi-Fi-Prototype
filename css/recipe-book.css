@@ -225,27 +225,7 @@
     color: white;
 }
 
-/* Recipe deleted notification */
-#recipe-status {
-    position: fixed;
-    bottom: calc(80px + env(safe-area-inset-bottom, 0px));
-    left: 50%;
-    transform: translateX(-50%);
-    margin: 0;
-    width: calc(100% - 28px);
-    max-width: 400px;
-    box-sizing: border-box;
-    border-radius: var(--radius);
-    background: var(--text);
-    color: white;
-    font-size: 14px;
-    text-align: center;
-    z-index: 1001;
-}
 
-#recipe-status:not(:empty) {
-    padding: 10px 16px;
-}
 
 .book-card__footer {
     grid-column: 1 / -1;

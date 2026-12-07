@@ -38,10 +38,20 @@ voiceToggle.disabled = !voiceSupported;
 
 /* ---------- Save when something changes ---------- */
 
+let messageTimeout;
+
+function showSettingsPopup(text) {
+    clearTimeout(messageTimeout);
+    message.textContent = text;
+
+    messageTimeout = setTimeout(function () {
+        message.textContent = '';
+    }, 3000);
+}
+
 function saved() {
     saveSettings(settings);
-    message.textContent = 'Saved';
-    message.className = 'message success';
+    showSettingsPopup('Settings saved!');
 }
 
 // LISTEN on each radio button
@@ -58,15 +68,15 @@ voiceToggle.addEventListener('change', function () {
     saved();
 });
 
-// "Test alert" plays whatever the current level would do, so you can hear it
 testBtn.addEventListener('click', function () {
     if (settings.alert === 'medium') playBeep(2);
+
     if (settings.alert === 'loud') {
         playBeep(3);
         if (navigator.vibrate) navigator.vibrate([300, 150, 300]);
     }
-    message.textContent = settings.alert === 'quiet'
-        ? 'Quiet is on: alerts are a banner only, so there is nothing to play.'
-        : 'Test alert played.';
-    message.className = 'message success';
+
+    showSettingsPopup(settings.alert === 'quiet'
+        ? 'Quiet mode shows a banner with no sound.'
+        : 'Test alert played.');
 });

@@ -1,0 +1,38 @@
+.mode-options {
+    min-width: 0;
+    margin: 0;
+    margin-top: 30px;
+    padding: 0;
+    border: 0;
+}
+
+
+.mode-options .mode-option {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    margin-bottom: 8px;
+    padding: 12px;
+    border-radius: var(--radius);
+    background-color: #e3e3df;
+    cursor: pointer;
+    align-items: center;
+    font-size: 15px;
+}
+
+.mode-option input[type="radio"] {
+    width: 22px;
+    height: 22px;
+    margin: 0;
+    flex-shrink: 0;
+    accent-color: var(--accent);
+}
+
+.mode-option strong {
+    display: block;
+    margin-bottom: 4px;
+}
+
+.mode-option:has(input:checked) {
+    border-color: var(--accent);
+}

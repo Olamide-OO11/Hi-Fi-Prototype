@@ -81,7 +81,7 @@ h1 {
 
 button,
 .btn-primary {
-    padding: 25px 20px;
+    padding: 14px 14px;
     font-size: 18px;
     background-color: var(--accent);
     color: white;
@@ -105,6 +105,26 @@ button,
 
 .message.success { color: var(--good); }
 .message.error   { color: var(--danger); }
+
+.status-popup {
+    position: fixed;
+    bottom: calc(80px + env(safe-area-inset-bottom, 0px));
+    left: 50%;
+    transform: translateX(-50%);
+    margin: 0;
+    width: calc(100% - 28px);
+    max-width: 400px;
+    box-sizing: border-box;
+    border-radius: var(--radius);
+    background: var(--text);
+    color: white;
+    font-size: 14px;
+    text-align: center;
+    z-index: 1001;
+}
+.status-popup:not(:empty) {
+    padding: 10px 16px;
+}
 
 
 /*4. Bottom navigation */
@@ -172,7 +192,7 @@ button,
     padding: 10px 8px;
     background: none;
     color: var(--text);
-    font-size: 15px;
+    font-size: 16px;
     border-radius: 10px;
 }
 
@@ -220,7 +240,7 @@ button,
 
 label {
     display: block;
-    margin-bottom: 14px;
+    margin: 14px 0px;
     font-size: 13px;
     color: var(--muted);
 }
@@ -355,6 +375,10 @@ textarea {
     padding: 10px;
 }
 
+.simple-plan-header{
+    padding: 0px 16px;
+}
+
 .icon-link {
     color: var(--text);
     font-size: 22px;
@@ -408,12 +432,37 @@ textarea {
 
 /* Previous / Step n of N / Next */
 .step-nav {
-    display: flex;
-    justify-content: center;
+    position: fixed;
+    inset: auto 0 0;
+    z-index: 10;
+
+    box-sizing: border-box;
+    width: 100%;
+    max-width: 480px;
+    margin: 0 auto;
+    padding: 10px 16px calc(10px + env(safe-area-inset-bottom, 0px));
+
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr) auto;
     align-items: center;
-    gap: 16px;
-    margin: 28px 0 8px;
-    font-size: 18px;
+    gap: 8px;
+
+    background: var(--bg);
+    border-top: 1px solid var(--line);
+}
+
+.step-nav > span {
+    min-width: 0;
+    text-align: center;
+}
+
+#cook-body:has(.step-nav) {
+    padding-bottom: calc(88px + env(safe-area-inset-bottom, 0px));
+}
+
+/* Leave room to scroll the last timer above the fixed bar. */
+#cook-body:has(.step-nav) {
+    padding-bottom: calc(88px + env(safe-area-inset-bottom, 0px));
 }
 
 .round-btn {
@@ -435,7 +484,6 @@ textarea {
 }
 
 .voice-hint {
-    margin: 4px 0 0;
     font-size: 13px;
     font-style: italic;
     color: var(--muted);
@@ -524,6 +572,7 @@ textarea {
     background-color: #d3d3cf;
     border-radius: 10px;
     font-size: 14px;
+    min-width: 100px;
 }
 
 .adjust .icon-btn {
@@ -543,7 +592,7 @@ textarea {
     display: flex;
     align-items: baseline;
     justify-content: space-between;
-    padding: 16px 16px 0;
+    padding: 16px 5px 0;
 }
 
 .active-head h2 {

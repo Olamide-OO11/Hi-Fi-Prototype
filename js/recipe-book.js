@@ -34,7 +34,7 @@ function getVisibleRecipes() {
 
 // Text shown when a tab has nothing in it
 function emptyText() {
-    if (currentFilter === 'favourites') return 'No favourites yet. Tap the heart on a recipe.';
+    if (currentFilter === 'favourites') return 'No favourites yet. Tap the heart on a recipe to favourite it';
     if (currentFilter === 'recents')    return 'Nothing here yet. Recipes you start cooking will appear here.';
     return 'No recipes yet. Add one from the Add Recipe tab.';
 }
@@ -176,7 +176,7 @@ function buildCard(recipe) {
 
     const minutes = recipe.minutes ?? 0;
     if (minutes > 0) {
-        tags.appendChild(makeEl('span', 'recipe-mode-tag', `${minutes} min timed`));
+        tags.appendChild(makeEl('span', 'recipe-mode-tag', `~ ${minutes} min`));
     }
 
     const footer = makeEl('div', 'book-card__footer');

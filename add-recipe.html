@@ -8,6 +8,8 @@
     <title>Add Recipe - PrepMate</title>
     <script src="https://kit.fontawesome.com/9c48262338.js" crossorigin="anonymous"></script>
     <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/add-recipe.css">
+    
 </head>
 
 <body>
@@ -37,20 +39,33 @@
                 <label>Recipe Name
                     <input type="text" id="recipe-name" placeholder="Recipe name">
                 </label>
-                <label>Recipe Description
+                <label>Recipe Description (Optional)
                     <input type="text" id="recipe-description" placeholder="Enter description">
                 </label>
-                <label>Serving Size
+                <label>Serving Size (Optional)
                     <input type="text" id="recipe-servings" placeholder="Enter serving size">
                 </label>
 
-                <!--this is how the cooking screen wil behave on what's chosen, inclusion of dropdown menu too-->
-                <label>Cooking Style
-                    <select id="recipe-mode">
-                        <option value="steps">Guided (Step-by-Step)</option>
-                        <option value="timers">Simple (Just Timers)</option>
-                    </select>
-                </label>
+                
+                <fieldset id="recipe-mode" class="mode-options">
+                    <legend>Cooking style</legend>
+
+                    <label class="mode-option">
+                        <span>
+                            <strong>Guided</strong>
+                            <span>Follow one step at a time. Add instructions, notes, and optional timers.</span>
+                        </span>
+                        <input type="radio" name="recipe-mode" value="steps" checked>
+                    </label>
+
+                    <label class="mode-option">
+                        <span>
+                            <strong>Simple</strong>
+                            <span>See all your timers on one screen. PrepMate reminds you when each timer is ready. You start the countdown.</span>
+                        </span>
+                        <input type="radio" name="recipe-mode" value="timers">
+                    </label>
+                </fieldset>
                 
 <p id="mode-help" class="setting-help"></p>
             </section>
@@ -64,7 +79,7 @@
             <button type="button" id="save-recipe" class="btn-primary">Save Recipe</button>
 
             <!-- aria-live makes screen readers announce the message when it changes:helpful for blind users-->
-            <p id="save-message" class="message" aria-live="polite"></p>
+            <p id="save-message" class="status-popup" aria-live="polite"></p>
 
         </div>
 

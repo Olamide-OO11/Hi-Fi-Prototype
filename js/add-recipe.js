@@ -1,71 +1,66 @@
-/* 
-   add-recipe.js -  Add Recipe page
-   Three jobs: 1) switch tabs  2) add step cards 3) save the recipe
-    */
-
-// ---------- SELECT everything we need once, at the top ----------
-const tabButtons   = document.querySelectorAll('.tab');
+const tabButtons = document.querySelectorAll('.tab');
 const panelDetails = document.getElementById('panel-details');
-const panelSteps   = document.getElementById('panel-steps');
-const stepsList    = document.getElementById('steps-list');
-const addStepBtn   = document.getElementById('add-step-btn');
-const saveBtn      = document.getElementById('save-recipe');
-const saveMessage  = document.getElementById('save-message');
-const modeSelect   = document.getElementById('recipe-mode');
-const modeHelp     = document.getElementById('mode-help');
+const panelSteps = document.getElementById('panel-steps');
+const stepsList = document.getElementById('steps-list');
+const addStepBtn = document.getElementById('add-step-btn');
+const saveBtn = document.getElementById('save-recipe');
+const saveMessage = document.getElementById('save-message');
+const modeSelect = document.getElementById('recipe-mode');
+const modeHelp = document.getElementById('mode-help');
 
-
-/* ---------- 1. Tabs ---------- */
-
-// Show one panel, hide the other, and mark the matching tab as pressed
 function showTab(name) {
-    panelDetails.hidden = (name !== 'details');   // true hides it, false shows it
-    panelSteps.hidden   = (name !== 'steps');
+    panelDetails.hidden = name !== 'details';
+    panelSteps.hidden = name !== 'steps';
 
     tabButtons.forEach(function (button) {
         button.setAttribute('aria-pressed', button.dataset.tab === name);
     });
 }
 
-// LISTEN: each tab button calls showTab with the name from its data-tab attribute 
 tabButtons.forEach(function (button) {
     button.addEventListener('click', function () {
         showTab(button.dataset.tab);
     });
 });
 
-
-/* ---------- 2. Step cards ---------- */
-
-// Builds one blank step card and adds it to the Steps panel.
-// The text here is fixed (no user input), so innerHTML with a template is safe.
-
-
 function addStepCard() {
-    const number = stepsList.children.length + 1;   // how many cards exist, plus one
+    const number = stepsList.children.length + 1;
     const card = makeEl('div', 'step-card');
 
     card.innerHTML = `
         <h2 class="step-heading">Step ${number}</h2>
-        <label>Step Name
-            <input type="text" class="step-name" placeholder="Enter step name">
+
+        <label>
+            <span class="guided-only">Step Name</span>
+            <span class="timers-only" hidden>Timer Name</span>
+            <input type="text" class="step-name" placeholder="Enter a name">
         </label>
-        <label>Instruction
+
+        <label class="guided-only">Instruction
             <textarea class="step-instruction" placeholder="Enter instructions..."></textarea>
         </label>
-        <label>Timer (Optional)
+
+        <div>
+            Timer <span class="guided-only">(Optional)</span>
             <div class="timer-row">
-                <input type="number" class="timer-hours" min="0" value="0" aria-label="Timer hours"> hours :
-                <input type="number" class="timer-minutes" min="0" max="59" value="0" aria-label="Timer minutes"> min :
-                <input type="number" class="timer-seconds" min="0" max="59" value="0" aria-label="Timer seconds"> sec
+                <input type="number" class="timer-hours" min="0" value="0"
+                    aria-label="Timer hours"> hours :
+                <input type="number" class="timer-minutes" min="0" max="59" value="0"
+                    aria-label="Timer minutes"> min :
+                <input type="number" class="timer-seconds" min="0" max="59" value="0"
+                    aria-label="Timer seconds"> sec
             </div>
+        </div>
+
+        <label class="timers-only" hidden>Remind me after (minutes)
+            <input type="number" class="step-start" min="0" value="0"
+                aria-describedby="reminder-help-${number}">
+            <small id="reminder-help-${number}">
+                Minutes after you tap Start plan. Use 0 for a reminder straight away.
+            </small>
         </label>
-      <!-- Only shown when the cooking style is "Multiple timers" -->
-      <label class="timers-only" hidden>Starts at (minutes into the meal)
-          <input type="number" class="step-start" min="0" value="0">
-      </label>
-        
-        <label>Extra Notes (optional)
+
+        <label class="guided-only">Extra Notes (optional)
             <textarea class="step-notes" placeholder="Enter notes..."></textarea>
         </label>
     `;
@@ -74,117 +69,141 @@ function addStepCard() {
     updateModeFields();
 }
 
-// Show or hide the "Starts at" boxes depending on the cooking style.
-// class="timers-only" marks the boxes that only the multi-timer style needs.
-function updateModeFields() {
-    const isTimers = (modeSelect.value === 'timers');
-
-    document.querySelectorAll('.timers-only').forEach(function (box) {
-        box.hidden = !isTimers;
-    });
-
-    modeHelp.textContent = isTimers
-        ? 'Shows every timer at once on one screen. Set when each task starts.'
-        : 'Shows one step at a time with a progress bar. Good for beginners.';
+function getRecipeMode() {
+    return modeSelect.querySelector('input:checked').value;
 }
 
-// LISTEN: run it whenever the dropdown changes
+function updateModeFields() {
+    const isSimple = getRecipeMode() === 'timers';
+
+    stepsList.querySelectorAll('.timers-only').forEach(function (field) {
+        field.hidden = !isSimple;
+    });
+
+    stepsList.querySelectorAll('.guided-only').forEach(function (field) {
+        field.hidden = isSimple;
+    });
+}
+
+
 modeSelect.addEventListener('change', updateModeFields);
-
-// LISTEN: the big "+ Add Step" button adds another card
 addStepBtn.addEventListener('click', addStepCard);
-
-// Start with one card already on the page
 addStepCard();
 
-
-
-/* ------ 3. Saving ----- */
-
-// Reads a number from an input inside a card; falls back to 0 if it is empty
 function readNumber(card, selector) {
     return Number(card.querySelector(selector).value) || 0;
 }
 
-// Looks at every step card and turns each into an object like the ones in recipes.js
-function collectSteps() {
+function timerDuration(timer) {
+    return timer.hours * 3600 + timer.minutes * 60 + timer.seconds;
+}
+
+function collectSteps(isSimple) {
     const cards = Array.from(stepsList.querySelectorAll('.step-card'));
 
     const steps = cards.map(function (card) {
         return {
-            name:        card.querySelector('.step-name').value.trim(),
-            instruction: card.querySelector('.step-instruction').value.trim(),
+            name: card.querySelector('.step-name').value.trim(),
+            instruction: isSimple ? '' : card.querySelector('.step-instruction').value.trim(),
             timer: {
-                hours:   readNumber(card, '.timer-hours'),
+                hours: readNumber(card, '.timer-hours'),
                 minutes: readNumber(card, '.timer-minutes'),
                 seconds: readNumber(card, '.timer-seconds')
             },
-            startOffset: readNumber(card, '.step-start'), //USSED FOR THE MULTI-TIMER STYLE
-            notes: card.querySelector('.step-notes').value.trim()
+            startOffset: isSimple ? readNumber(card, '.step-start') : 0,
+            notes: isSimple ? '' : card.querySelector('.step-notes').value.trim()
         };
     });
 
-    // Drop any card the user left completely blank
     return steps.filter(function (step) {
+        if (isSimple) {
+            return step.name !== '' || step.startOffset !== 0
+                || Object.values(step.timer).some(function (value) {
+                    return value !== 0;
+                });
+        }
+
         return step.name !== '' || step.instruction !== '';
     });
 }
 
-// Shows a message under the button; type is 'success' or 'error' (picks the colour)
 function showMessage(text, type) {
+    saveMessage.className = type === 'success'
+        ? 'status-popup'
+        : 'message ' + type;
+
     saveMessage.textContent = text;
-    saveMessage.className = 'message ' + type;
 }
 
-// LISTEN: when Save is pressed...
 saveBtn.addEventListener('click', function () {
+    const nameInput = document.getElementById('recipe-name');
+    const title = nameInput.value.trim();
 
-    const title = document.getElementById('recipe-name').value.trim();
-
-    // Validate first: a recipe needs a name
     if (title === '') {
-        showTab('details');                                // take them to the missing field
-        document.getElementById('recipe-name').focus();
+        showTab('details');
+        nameInput.focus();
         showMessage('Please enter a recipe name.', 'error');
-        return;                                            // stop here, nothing is saved
+        return;
     }
 
-    const steps = collectSteps();
+    const mode = modeSelect.value;
+    const isSimple = mode === 'timers';
+    const steps = collectSteps(isSimple);
+    
+    if (steps.length === 0) {
+        showTab('steps');
+        showMessage(
+            'Please add at least one step.',
+            'error'
+        );
+        return;
+    }
 
+    if (isSimple && (steps.length === 0 || steps.some(function (step) {
+        return !step.name || timerDuration(step.timer) <= 0 || step.startOffset < 0
+            || Object.values(step.timer).some(function (value) {
+                return value < 0;
+            });
+    }))) {
+        showTab('steps');
+        showMessage(
+            'Add at least one timer. Each timer needs a name, a positive duration and a reminder time of 0 or more.',
+            'error'
+        );
+        return;
+    }
 
-   
-    // Total time = every step's timer added together, rounded up to whole minutes
-    let totalSeconds = 0;
-    steps.forEach(function (step) {
-        totalSeconds += step.timer.hours * 3600 + step.timer.minutes * 60 + step.timer.seconds;
-    });
+    // Simple uses the planned finish if each timer starts when ready.
+    const totalSeconds = steps.reduce(function (total, step) {
+        const duration = timerDuration(step.timer);
+        return isSimple
+            ? Math.max(total, step.startOffset * 60 + duration)
+            : total + duration;
+    }, 0);
 
     const newRecipe = {
-        id: Date.now().toString(),       // the current time in ms: a simple unique id
+        id: Date.now().toString(),
         title: title,
         description: document.getElementById('recipe-description').value.trim(),
         servings: document.getElementById('recipe-servings').value.trim(),
         minutes: Math.ceil(totalSeconds / 60),
-        mode: modeSelect.value,  //STEP OR timers
-        image: null,                     // photo upload comes later
+        mode: mode,
+        image: null,
         favourite: false,
         lastOpened: null,
         steps: steps
     };
 
-    // Load the list, add the new recipe, save the list again
     const recipes = loadRecipes();
     recipes.push(newRecipe);
     saveRecipes(recipes);
 
+    saveBtn.disabled = true;
     showMessage('Recipe saved!', 'success');
 
-    // Pause for a second so the message can be read, then go to the Recipe Book
     setTimeout(function () {
         window.location.href = 'recipe-book.html';
     }, 1000);
 });
 
-// TODO (next stage): Edit Recipe links here as add-recipe.html?edit=<id>.
-// Read it with new URLSearchParams(window.location.search).get('edit'),
-// fill the fields, and replace that recipe instead of pushing a new one.
+// TODO: Use the edit query parameter to prefill and update an existing recipe.
