@@ -146,7 +146,7 @@ saveBtn.addEventListener('click', function () {
         return;
     }
 
-    const mode = modeSelect.value;
+    const mode = getRecipeMode();
     const isSimple = mode === 'timers';
     const steps = collectSteps(isSimple);
     
