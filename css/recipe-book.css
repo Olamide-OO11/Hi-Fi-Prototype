@@ -1,0 +1,257 @@
+/* Recipe cards */
+.book-card {
+    display: grid;
+    grid-template-columns: 96px minmax(0, 1fr);
+    gap: 8px 12px;
+    padding: 12px;
+    margin-bottom: 14px;
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+}
+
+.book-card__img {
+    grid-column: 1;
+    grid-row: 1;
+    align-self: start;
+    position: relative;
+    width: 100%;
+    aspect-ratio: 1;
+    overflow: hidden;
+    border-radius: 12px;
+    background: #cfcfca;
+}
+
+.book-card__img img {
+    position: absolute;
+    inset: 0;
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.book-card__main {
+    grid-column: 2;
+    grid-row: 1;
+    min-width: 0;
+}
+
+.book-card__head {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-weight: bold;
+}
+
+.book-card__head > span {
+    min-width: 0;
+    line-height: 1.2;
+    overflow-wrap: anywhere;
+}
+
+/* Favourite and more options */
+.book-card__controls {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    flex-shrink: 0;
+}
+
+.heart-btn {
+    padding: 0 0px 0 0;
+    background: none;
+    color: var(--text);
+}
+
+.heart-btn[aria-pressed="true"] {
+    color: var(--danger);
+}
+
+.book-card__menu {
+    position: relative;
+}
+
+.book-card__more {
+    display: grid;
+    place-items: center;
+    width: 32px;
+    height: 32px;
+    font-size: 18px;
+    list-style: none;
+    cursor: pointer;
+}
+
+.book-card__more::-webkit-details-marker {
+    display: none;
+}
+
+.book-card__menu-items {
+    position: absolute;
+    top: 100%;
+    right: 0;
+    z-index: 2;
+    width: 160px;
+    padding: 4px 10px;
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: 10px;
+    box-shadow: 0 4px 12px rgb(0 0 0 / 12%);
+}
+
+/* Action rows and icons */
+.book-action {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px;
+    width: 100%;
+    min-height: 32px;
+    padding: 6px 6px 6px 2px;
+    background: none;
+    border: none;
+    border-bottom: 1px solid var(--line);
+    border-radius: 0;
+    color: var(--text);
+    font: inherit;
+    font-size: 14px;
+    line-height: 1.25;
+    text-align: left;
+    text-decoration: none;
+    cursor: pointer;
+}
+
+.book-actions > :last-child,
+.book-card__menu-items > :last-child {
+    border-bottom: none;
+}
+
+.book-card :is(.book-action, .heart-btn) > :is(i, svg) {
+    display: inline-block;
+    width: 20px;
+    flex-shrink: 0;
+    font-size: 18px;
+    line-height: 1;
+    text-align: center;
+}
+
+.book-card :is(.book-action, .heart-btn) > svg {
+    height: 18px;
+}
+
+.book-card__tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+}
+
+.recipe-mode-tag {
+    margin: 6px 0;
+
+    padding: 3px 8px;
+    border-radius: 999px;
+    background: var(--header);
+    color: var(--text);
+    font-size: 14px;
+    font-weight: 600;
+}
+
+/* Expanded recipe details */
+.recipe-details {
+    grid-column: 1 / -1;
+    grid-row: 3;
+    margin: 0;
+    padding: 10px;
+    background: white;
+    border-radius: 10px;
+    font-size: 14px;
+    text-align: left;
+}
+
+.recipe-details ol {
+    margin: 6px 0 0;
+    padding-left: 20px;
+}
+
+#book-list > .empty-message {
+    color: var(--muted);
+    text-align: center;
+    padding: 24px 0;
+}
+
+/* Delete confirmation */
+#delete-dialog {
+    position: fixed;
+    inset: 0;
+    margin: auto;
+    width: calc(100% - 28px);
+    max-width: 400px;
+    box-sizing: border-box;
+    padding: 20px 16px;
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    background: var(--card);
+    color: var(--text);
+    text-align: center;
+}
+
+#delete-dialog::backdrop {
+    background: rgb(0 0 0 / 25%);
+}
+
+#delete-prompt {
+    margin: 0 0 16px;
+}
+
+.delete-dialog-actions {
+    display: flex;
+    justify-content: center;
+    gap: 10px;
+}
+
+.delete-dialog-actions button {
+    width: auto;
+    min-width: 88px;
+    padding: 10px 16px;
+}
+
+.delete-dialog-actions [value="cancel"] {
+    background: #dddcd8;
+    color: var(--text);
+}
+
+.delete-dialog-actions [value="delete"] {
+    background: var(--danger);
+    color: white;
+}
+
+/* Recipe deleted notification */
+#recipe-status {
+    position: fixed;
+    bottom: calc(80px + env(safe-area-inset-bottom, 0px));
+    left: 50%;
+    transform: translateX(-50%);
+    margin: 0;
+    width: calc(100% - 28px);
+    max-width: 400px;
+    box-sizing: border-box;
+    border-radius: var(--radius);
+    background: var(--text);
+    color: white;
+    font-size: 14px;
+    text-align: center;
+    z-index: 1001;
+}
+
+#recipe-status:not(:empty) {
+    padding: 10px 16px;
+}
+
+.book-card__footer {
+    grid-column: 1 / -1;
+    grid-row: 2;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 32px;
+    align-items: center;
+    gap: 8px;
+}

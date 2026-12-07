@@ -7,11 +7,13 @@
 // ---------- SELECT ----------
 const bookList   = document.getElementById('book-list');
 const filterTabs = document.querySelectorAll('.tab');
+const recipeStatus = document.getElementById('recipe-status');
+
 
 // ---------- STATE: the two things that can change ----------
 let recipes = loadRecipes();     // the saved list (let, because we may reassign it)
 let currentFilter = 'all';       // 'all', 'recents' or 'favourites'
-
+let recipeStatusTimeout;
 
 /* ---------- Which recipes should show? ---------- */
 
@@ -118,28 +120,73 @@ function buildCard(recipe) {
     deleteButton.appendChild(makeIcon('fa-regular fa-trash-can'));
 
     deleteButton.addEventListener('click', function () {
+        const dialog = document.getElementById('delete-dialog');
+        const prompt = document.getElementById('delete-prompt');
 
-        recipes = recipes.filter(function (savedRecipe) {
-            return savedRecipe.id !== recipe.id;
-        });
+        prompt.textContent = `Delete “${recipe.title}” from your Recipe Book?`;
+        dialog.returnValue = 'cancel';
 
-        saveRecipes(recipes);
-        renderList();
+        dialog.addEventListener('close', function () {
+            if (dialog.returnValue !== 'delete') return;
+
+            recipes = loadRecipes().filter(function (savedRecipe) {
+                return savedRecipe.id !== recipe.id;
+            });
+
+            saveRecipes(recipes);
+            renderList();
+
+            clearTimeout(recipeStatusTimeout);
+            recipeStatus.textContent = 'Recipe deleted';
+
+            recipeStatusTimeout = setTimeout(function () {
+                recipeStatus.textContent = '';
+            }, 3000);
+        }, { once: true });
+
+        dialog.showModal();
     });
 
+
+    const moreOptions = makeEl('details', 'book-card__menu');
+
+    const moreButton = makeEl('summary', 'book-card__more');
+    moreButton.setAttribute('aria-label', `More options for ${recipe.title}`);
+    moreButton.appendChild(makeIcon('fa-solid fa-ellipsis'));
+
+    const menuItems = makeEl('div', 'book-card__menu-items');
+    menuItems.appendChild(edit);
+    menuItems.appendChild(deleteButton);
+
+    moreOptions.appendChild(moreButton);
+    moreOptions.appendChild(menuItems);
+
+    head.appendChild(moreOptions);
 
     const actions = makeEl('div', 'book-actions');
     actions.appendChild(start);
     actions.appendChild(view);
-    actions.appendChild(edit);
-    actions.appendChild(deleteButton);
 
     main.appendChild(head);
     main.appendChild(actions);
-    main.appendChild(details);
+
+    const tags = makeEl('div', 'book-card__tags');
+    const modeLabel = recipe.mode === 'timers' ? 'Simple' : 'Guided';
+    tags.appendChild(makeEl('span', 'recipe-mode-tag', modeLabel));
+
+    const minutes = recipe.minutes ?? 0;
+    if (minutes > 0) {
+        tags.appendChild(makeEl('span', 'recipe-mode-tag', `${minutes} min timed`));
+    }
+
+    const footer = makeEl('div', 'book-card__footer');
+    footer.appendChild(tags);
+    footer.appendChild(heart);
 
     card.appendChild(imageBox);
     card.appendChild(main);
+    card.appendChild(footer);
+    card.appendChild(details);
     return card;
 
     

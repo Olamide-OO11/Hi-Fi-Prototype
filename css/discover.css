@@ -1,0 +1,30 @@
+.recipe-card {
+    margin-bottom: 18px;
+}
+
+/* Grey box shows if an image is missing, so the layout never collapses */
+.image-box {
+    background-color: #cfcfca;
+    border-radius: var(--radius);
+    overflow: hidden;
+    aspect-ratio: 4 / 3;
+}
+
+.image-box img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;      /* crops the photo to fill the box without stretching */
+    display: block;
+}
+
+.img-missing {
+    visibility: hidden;     /* added by JavaScript if an image fails to load */
+}
+
+.recipe-card__meta {
+    display: flex;
+    justify-content: space-between;
+    padding: 8px 4px;
+    color: var(--muted);
+    font-size: 15px;
+}
