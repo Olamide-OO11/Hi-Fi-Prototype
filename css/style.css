@@ -240,9 +240,9 @@ button,
 
 label {
     display: block;
-    margin: 14px 0px;
+    margin: 0px 0px 14px;
     font-size: 13px;
-    color: var(--muted);
+
 }
 
 input[type="text"],
@@ -268,7 +268,7 @@ textarea {
     display: flex;
     align-items: center;
     gap: 6px;
-    margin-top: 4px;
+    margin-bottom: 14px;
     font-size: 14px;
     color: var(--text);
 }

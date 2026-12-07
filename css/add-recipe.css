@@ -36,3 +36,8 @@
 .mode-option:has(input:checked) {
     border-color: var(--accent);
 }
+
+.cookingstyle-legend{
+    margin-bottom: 6px;
+    font-weight: bold;
+}
