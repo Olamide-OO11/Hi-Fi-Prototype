@@ -1,0 +1,69 @@
+
+<!--
+
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <title>Cooking - PrepMate</title>
+    <script src="https://kit.fontawesome.com/9c48262338.js" crossorigin="anonymous"></script>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+
+-->
+
+    <!-- This a palceholer hrere where the real cooking screen (steps, timers, progress bar and stuff etc) go here  -->
+
+<!--
+
+
+
+    <main class="page-content">
+
+        <h1 id="cooking-title">Cooking</h1>
+
+        <div class="page-body">
+            <p id="cooking-info"></p>
+            <ol id="cooking-steps"></ol>
+        </div>
+
+    </main>
+
+-->
+    
+    <!-- Bottom Navigation -->
+
+<!--
+
+
+    <nav class="bottom" aria-label="Main navigation">
+
+        <a href="index.html" class="navibar">
+            <i class="fa-regular fa-compass" aria-hidden="true"></i>
+            <span>Discover</span>
+        </a>
+
+        <a href="add-recipe.html" class="navibar">
+            <i class="fa-regular fa-square-plus" aria-hidden="true"></i>
+            <span>Add Recipe</span>
+        </a>
+
+        <a href="recipe-book.html" class="navibar active" aria-current="page">
+            <i class="fa-solid fa-book" aria-hidden="true"></i>
+            <span>Recipe Book</span>
+        </a>
+
+    </nav>
+
+    <script src="recipes.js"></script>
+    <script src="cooking.js"></script>
+
+    </body>
+    </html>
+
+-->

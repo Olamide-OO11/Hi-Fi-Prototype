@@ -8,7 +8,11 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
     <title>Discover - PrepMate</title>
     <script src="https://kit.fontawesome.com/9c48262338.js" crossorigin="anonymous"></script>
-    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="css/style.css">
+    <link
+        rel="stylesheet"
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap"
+    >
     
 </head>
 
@@ -16,15 +20,18 @@
 
     <main class="page-content">
 
-        <h1 class="title-with-icon">Discover
-        <!--link to seeting page with icon stled too -->
-         <a href="settings.html" class="icon-link" aria-label="Settings">
-                <i class="fa-solid fa-gear" aria-hidden="true"></i>
-            </a>
+        <header class="sticky-header">
+            <h1 class="title-with-icon">Discover
+                <!--link to seeting page with icon stled too -->
+                <a href="settings.html" class="icon-link" aria-label="Settings">
+                    <i class="fa-solid fa-gear" aria-hidden="true"></i>
+                </a>
 
-        </h1>
+            </h1>
+        </header>
         
-        <h1><i class="fa-solid fa-gear" aria-hidden="true"></i></h1>
+        
+        
         
 
         <!-- discover.js fills this list with recipe cards -->
@@ -53,8 +60,8 @@
     </nav>
 
     <!-- Order matters shared code first then this page's code -Recipe.js covers for all pages so it's run first-->
-    <script src="recipes.js"></script>
-    <script src="discover.js"></script>
+    <script src="js/recipes.js"></script>
+    <script src="js/discover.js"></script>
 
 </body>
 </html>

@@ -111,11 +111,28 @@ function buildCard(recipe) {
     edit.appendChild(makeEl('span', '', 'Edit Recipe'));
     edit.appendChild(makeIcon('fa-regular fa-pen-to-square'));
 
+    // Action 4: remove recipe
+    const deleteButton = makeEl('button', 'book-action');
+    deleteButton.type = 'button';
+    deleteButton.appendChild(makeEl('span', '', 'Delete Recipe'));
+    deleteButton.appendChild(makeIcon('fa-regular fa-trash-can'));
+
+    deleteButton.addEventListener('click', function () {
+
+        recipes = recipes.filter(function (savedRecipe) {
+            return savedRecipe.id !== recipe.id;
+        });
+
+        saveRecipes(recipes);
+        renderList();
+    });
+
 
     const actions = makeEl('div', 'book-actions');
     actions.appendChild(start);
     actions.appendChild(view);
     actions.appendChild(edit);
+    actions.appendChild(deleteButton);
 
     main.appendChild(head);
     main.appendChild(actions);
@@ -124,6 +141,8 @@ function buildCard(recipe) {
     card.appendChild(imageBox);
     card.appendChild(main);
     return card;
+
+    
 }
 
 

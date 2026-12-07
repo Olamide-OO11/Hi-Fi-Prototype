@@ -44,7 +44,7 @@
 }
 
 body {
-    font-family: Arial, sans-serif;
+    font-family: "Inter", Arial, sans-serif;
     margin: 0;                      /*  margin-top: 50px - used to be that but now the title band now sits at the top */
     background-color: var(--bg);    /* was #f4f4f9 */
     color: var(--text);
@@ -63,16 +63,22 @@ body {
 
 /* 3. Headings and buttons  */
 
+.sticky-header{
+    position: sticky;
+    top: 0;
+    z-index: 10;
+    background-color: var(--bg);
+}
+
 h1 {
     margin: 0;
-    padding: 28px 16px 14px;
     background-color: var(--header);
     font-size: 28px;
     font-weight: normal;
     color: #333;
 }
 
-/* Your original button style, kept as the main action button */
+
 button,
 .btn-primary {
     padding: 10px 20px;
@@ -157,7 +163,7 @@ button,
     display: flex;
     background-color: white;
     border-bottom: 1px solid var(--line);
-    padding: 0 6px;
+    padding: 10px 14px;
 }
 
 .tab {
@@ -317,7 +323,7 @@ textarea {
 }
 
 .heart-btn {
-    padding: 4px 6px;
+    padding: 0px;
     background: none;
     color: var(--text);
     font-size: 18px;
@@ -343,6 +349,30 @@ textarea {
     text-align: left;
     text-decoration: none;
     cursor: pointer;
+}
+
+
+.book-card .book-action,
+.book-card .heart-btn {
+    padding-right: 6px;
+}
+
+.book-card .book-action {
+    gap: 8px;
+}
+
+
+.book-card :is(.book-action, .heart-btn) > :is(i, svg) {
+    display: inline-block;
+    width: 20px;
+    flex-shrink: 0;
+    font-size: 18px;
+    line-height: 1;
+    text-align: center;
+}
+
+.book-card :is(.book-action, .heart-btn) > svg {
+    height: 18px;
 }
 
 .book-actions > :last-child {
@@ -438,10 +468,14 @@ textarea {
     text-align: center;
 }
 
+.cook-title{
+    text-align: center;
+    padding: 10px;
+}
+
 .icon-link {
     color: var(--text);
     font-size: 22px;
-    padding: 8px;
     border-radius: 10px;
     text-decoration: none;
 }
@@ -748,6 +782,7 @@ textarea {
     display: flex;
     align-items: center;
     justify-content: space-between;
+    padding: 20px 20px;
 }
 
 /* fieldset groups related controls; we remove its default border */
