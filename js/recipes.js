@@ -20,7 +20,7 @@ const discoverRecipes = [
     { id: 'ramen',     title: 'Ramen',  minutes: 40, image: 'images/ramen.jpg' },
     { id: 'meatballs', title: 'Meatballs',   minutes: 30, image: 'images/meatballs.jpg' },
     { id: 'salmon',  title: 'Salmon & Greens', minutes: 25, image: 'images/salmon.webp' },
-    { id: 'spaghetti-bolognese', title: 'Spaghetti Bolognese', minutes: 45, image: 'images/spaghetti.webp' },
+    { id: 'spaghetti-bolognese', title: 'Spaghetti Bolognese', minutes: 45, image: 'images/spaghetti.jpg' },
     { id: 'burger',    title: 'Burger',   minutes: 25, image: 'images/burger.jpg' },
     { id: 'chicken-curry', title: 'Chicken Curry',   minutes: 45, image: 'images/chicken-curry.jpg' },
     { id: 'beef-stir-fry', title: 'Beef Stir Fry',  minutes: 20, image: 'images/beef-stir-fry.webp' },
@@ -45,7 +45,7 @@ const starterRecipes = [
     },
     {
         // Steps 1 to 3 are inspired from the mid-fi. Steps 4 to 6 are sample placeholders: so make sure to REPLACE 
-        id: 'spaghetti-bolognese', title: 'Spaghetti Bolognese', image: 'images/spaghetti.webp', mode: 'steps',
+        id: 'spaghetti-bolognese', title: 'Spaghetti Bolognese', image: 'images/spaghetti.jpg', mode: 'steps',
         description: 'Classic family pasta.', servings: '4',
         favourite: true, lastOpened: null,
         steps: [
@@ -68,7 +68,7 @@ const starterRecipes = [
     },
     {
         // The multi-timer example from the mid-fi (Cook Rice 20 min, Prep Chicken 10 min from minute 5, Fry Chicken 12 min from minute 15)
-        id: 'chicken-and-rice', title: 'Chicken and Rice', image: 'images/chicken-rice.webp', mode: 'timers',
+        id: 'chicken-and-rice', title: 'Chicken and Rice', image: 'images/chicken-rice.jpg', mode: 'timers',
         description: 'Rice and pan-fried chicken, timed to run together.', servings: '2',
         favourite: false, lastOpened: null,
         steps: [
