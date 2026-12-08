@@ -177,7 +177,7 @@ function buildTimerCard(timer) {
         makeIcon(running ? 'fa-solid fa-pause' : 'fa-solid fa-play')
     );
 
-    // The user dismisses this timer's banner before tapping its Play button.
+    // The user dismisses this timer's banner before tapping its Play button
     const hasReadyBanner = activeAlert?.kind === 'ready'
         && activeAlert.timer === timer;
 
@@ -696,7 +696,7 @@ document.getElementById('replay-btn').addEventListener('click', function () {
 function keepScreenAwake() {
     if ('wakeLock' in navigator) {
         navigator.wakeLock.request('screen').catch(function () {
-            // Cooking can continue if the browser declines the request.
+            // Cooking can continue if the browser declines the request
         });
     }
 }

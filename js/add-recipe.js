@@ -173,7 +173,7 @@ saveBtn.addEventListener('click', function () {
         return;
     }
 
-    // Simple uses the planned finish if each timer starts when ready.
+    // Simple uses the planned finish given that each timer starts when ready
     const totalSeconds = steps.reduce(function (total, step) {
         const duration = timerDuration(step.timer);
         return isSimple
@@ -206,4 +206,4 @@ saveBtn.addEventListener('click', function () {
     }, 1000);
 });
 
-// TODO: Use the edit query parameter to prefill and update an existing recipe.
+// TODO: Use the edit query parameter to prefill and update an existing recipe

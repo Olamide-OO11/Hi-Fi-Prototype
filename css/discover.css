@@ -1,8 +1,16 @@
+.discover-intro {
+    margin: 0 0 14px;
+    color: var(--muted);
+    font-size: 16px;
+    text-align: center;
+}
+
+
 .recipe-card {
     margin-bottom: 18px;
 }
 
-/* Grey box shows if an image is missing, so the layout never collapses */
+
 .image-box {
     background-color: #cfcfca;
     border-radius: var(--radius);
@@ -13,18 +21,52 @@
 .image-box img {
     width: 100%;
     height: 100%;
-    object-fit: cover;      /* crops the photo to fill the box without stretching */
+    object-fit: cover;   
     display: block;
 }
 
 .img-missing {
-    visibility: hidden;     /* added by JavaScript if an image fails to load */
+    visibility: hidden;    
 }
 
 .recipe-card__meta {
     display: flex;
     justify-content: space-between;
-    padding: 8px 4px;
+    align-items: center;
+    gap: 8px;
+    padding: 0px 4px;
     color: var(--muted);
     font-size: 15px;
+}
+
+.recipe-card__save {
+    display: grid;
+    place-items: center;
+    width: 14px;
+    height: 44px;
+    flex-shrink: 0;
+    padding: 0;
+    border: 0;
+    background: transparent;
+    color: var(--text);
+    font-size: 18px;
+    cursor: pointer;
+}
+
+.recipe-card__summary {
+    min-width: 0;
+    overflow-wrap: anywhere;
+}
+
+.recipe-card__title {
+    color: var(--text);
+    font-size: 16px;
+}
+
+.recipe-card__time {
+    white-space: nowrap;
+}
+
+.recipe-card__save[aria-pressed="true"] {
+    color: black;
 }

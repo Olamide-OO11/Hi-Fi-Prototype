@@ -11,21 +11,21 @@ const voiceHelp    = document.getElementById('voice-help');
 const testBtn      = document.getElementById('test-alert');
 const message      = document.getElementById('settings-message');
 
-// What each alert level does (shown under the options)
+
 const ALERT_TEXT = {
     quiet:  'Quiet: a banner on screen only, no sound.',
     medium: 'Medium: a banner and two beeps.',
     loud:   'Loud: a banner, repeating beeps and vibration until you dismiss it.'
 };
 
-// Is speech recognition available in this browser? (Chrome and Edge only)
+
 const voiceSupported = Boolean(window.SpeechRecognition || window.webkitSpeechRecognition);
 
 
-/* ---------- Show the saved choices ---------- */
+
 
 alertRadios.forEach(function (radio) {
-    radio.checked = (radio.value === settings.alert);       // tick the saved one
+    radio.checked = (radio.value === settings.alert);       
 });
 voiceToggle.checked = settings.voice;
 alertHelp.textContent = ALERT_TEXT[settings.alert];
@@ -36,7 +36,7 @@ voiceHelp.textContent = voiceSupported
 voiceToggle.disabled = !voiceSupported;
 
 
-/* ---------- Save when something changes ---------- */
+/* Save when something changes  */
 
 let messageTimeout;
 
@@ -54,7 +54,7 @@ function saved() {
     showSettingsPopup('Settings saved!');
 }
 
-// LISTEN on each radio button
+
 alertRadios.forEach(function (radio) {
     radio.addEventListener('change', function () {
         settings.alert = radio.value;

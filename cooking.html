@@ -11,16 +11,14 @@
 
 <body>
 
-    <!-- Timer-done banner. aria-live="assertive" makes screen readers announce it straight away.
-         It is a <button> so it can be tapped (or reached with the keyboard) to dismiss it. -->
+    <!-- Timer-done banner. aria-live="assertive" makes screen readers announce it straight away-->
     <div id="alert-region" aria-live="assertive">
         <button type="button" id="alert-banner" class="alert-banner" hidden></button>
     </div>
 
     <main class="cooking-page">
 
-        <!-- Top bar from the mid-fi: back arrow, recipe name, settings cog.
-             There is no bottom nav on this screen so nothing competes with the cooking. -->
+
         <header class="cook-header">
             <a href="recipe-book.html" class="icon-link" aria-label="Back to Recipe Book">
                 <i class="fa-solid fa-arrow-left" aria-hidden="true"></i>
@@ -35,12 +33,12 @@
         </header>
         <h1 class="cook-title" id="cook-title">Cooking</h1>
 
-        <!-- cooking.js fills this in: either the step-by-step view or the multi-timer view -->
+        <!-- cooking.js fills this-->
         <div id="cook-body"></div>
 
     </main>
 
-    <!-- Meal Complete screen: hidden until the meal finishes -->
+    <!-- Meal Complete screen hidden until the meal finishes -->
     <section id="complete-screen" class="complete-screen" hidden aria-labelledby="complete-title">
         <h2 id="complete-title">Meal Complete!</h2>
         <p>Enjoy your meal!</p>
@@ -51,7 +49,7 @@
         </div>
     </section>
 
-    <!-- Order matters: shared code first, then this page's code -->
+
     <script src="js/recipes.js"></script>
     <script src="js/cooking.js"></script>
 

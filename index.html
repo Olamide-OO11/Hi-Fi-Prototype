@@ -23,7 +23,7 @@
 
         <header class="sticky-header">
             <h1 class="title-with-icon">Discover
-                <!--link to seeting page with icon stled too -->
+                
                 <a href="settings.html" class="icon-link" aria-label="Settings">
                     <i class="fa-solid fa-gear" aria-hidden="true"></i>
                 </a>
@@ -36,11 +36,14 @@
         
 
         <!-- discover.js fills this list with recipe cards -->
-        <div class="page-body" id="discover-list"></div>
+        <div class="page-body">
+            <p class="discover-intro">Find your next meal with our pre-made recipe plans</p>
+            <div id="discover-list"></div>
+        </div>
 
     </main>
 
-    <!-- Bottom Navigation -->
+    <!-- Bottom navigation -->
     <nav class="bottom" aria-label="Main navigation">
         
         <a href="index.html" class="navibar active" aria-current="page">
@@ -60,7 +63,7 @@
 
     </nav>
 
-    <!-- Order matters shared code first then this page's code -Recipe.js covers for all pages so it's run first-->
+    <p id="discover-status" class="status-popup" role="status"></p>
     <script src="js/recipes.js"></script>
     <script src="js/discover.js"></script>
 

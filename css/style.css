@@ -1,21 +1,6 @@
 
-/* Mobile screen adjustments
-   COOKING SCREENS - 10. IS EXTREME
-*/
 
-
-/* =====================================================
-   PrepMate | style.css
-   Sections: 1 Variables · 2 Base · 3 Headings & buttons
-   4 Bottom nav · 5 Tabs · 6 Discover · 7 Add Recipe
-   8 Recipe Book · 9 Media queries 10. Cooking screens
-    11. Settings page and the Cooking Style dropdown
-   ===================================================== */
-
-/*set out colours root to know what's what */
-
-/* 1. Variables assignment (colour)
-   Home for custom colour assignment- use them anywhere with var(--name). */
+/* 1. Variables assignment (colour) */
 :root {
     --bg: #f1f1ee;
     --header: #dddcd8;
@@ -23,8 +8,8 @@
     --line: #c8c7c2;
     --text: #333;
     --muted: #777;
-    --accent: #0366d6;      /*  my og blue */
-    --good: #28a745;        /* my og green */
+    --accent: #0366d6;  
+    --good: #28a745;        
     --danger: #c0392b;
     --radius: 14px;
 }
@@ -37,25 +22,24 @@
     box-sizing: border-box;
 }
 
-/* [hidden] attribute is how  JavaScript hides things.
-   !important makes sure no other display rule overrides it. */
+
 [hidden] {
     display: none !important;
 }
 
 body {
     font-family: "Inter", Arial, sans-serif;
-    margin: 0;                      /*  margin-top: 50px - used to be that but now the title band now sits at the top */
-    background-color: var(--bg);    /* was #f4f4f9 */
+    margin: 0;                    
+    background-color: var(--bg);   
     color: var(--text);
 }
 
-/* Main page content - bottom padding stops the last item hiding behind the nav */
+/* Main page content - bottom padding adjusted for nav*/
 .page-content {
     padding-bottom: 110px;
 }
 
-/*general padding for column of disocver items*/
+
 .page-body {
     padding: 16px;
 }
@@ -96,7 +80,7 @@ button,
     margin-top: 16px;
 }
 
-/* Feedback line under buttons (same idea as your first click test) */
+
 .message {
     margin: 12px 0 0;
     min-height: 1.2em;
@@ -140,13 +124,13 @@ button,
     background-color: white;
     border-top: 1px solid #ddd;
     padding: 8px 6px;
-    padding-bottom: calc(8px + env(safe-area-inset-bottom));   /* room for the iPhone home bar; tells website how much additional space to leave to avoid placing content too close to the device's bottom interface. */
-    z-index: 1000; /*helps with higher stacking priority so no other content covers */
+    padding-bottom: calc(8px + env(safe-area-inset-bottom));   
+    z-index: 1000; 
 }
 
 .navibar{
     display: flex;
-    flex-direction: column;     /* icon on top, label underneath */
+    flex-direction: column;   
     align-items: center;
     gap: 4px;
     flex: 1;
@@ -158,13 +142,13 @@ button,
     border-radius: 12px;
 }
 
-/* is below code needed, double check */
+
 .navibar i,
 .navibar svg {
     font-size: 20px;            
 }
 
-/* Selected page. aria-current is also what screen readers announce */
+
 .navibar.active,
 .navibar[aria-current="page"] {
     color: var(--accent);
@@ -208,7 +192,7 @@ button,
     margin-bottom: 18px;
 }
 
-/* Grey box shows if an image is missing, so the layout never collapses */
+
 .image-box {
     background-color: #cfcfca;
     border-radius: var(--radius);
@@ -219,12 +203,12 @@ button,
 .image-box img {
     width: 100%;
     height: 100%;
-    object-fit: cover;      /* crops the photo to fill the box without stretching */
+    object-fit: cover;      
     display: block;
 }
 
 .img-missing {
-    visibility: hidden;     /* added by JavaScript if an image fails to load */
+    visibility: hidden;    
 }
 
 .recipe-card__meta {
@@ -304,7 +288,7 @@ textarea {
 
 /* ---------- 9. Media queries ---------- */
 
-/* Phones persepctive slightly tighter spacing (your original block, kept) */
+
 @media screen and (max-width: 600px) {
 
     h1 {
@@ -320,7 +304,7 @@ textarea {
     }
 }
 
-/* Laptops: keep the phone-shaped layout, centred, so it still looks like a mobile app */
+
 @media screen and (min-width: 601px) {
 
     html {
@@ -334,7 +318,7 @@ textarea {
         box-shadow: 0 0 20px rgba(0, 0, 0, 0.15);
     }
 
-    /* A fixed element ignores the body's width, so we match it and centre it by hand */
+    
     .bottom {
         width: 480px;
         left: 50%;
@@ -348,10 +332,10 @@ textarea {
 /*    10. Cooking screens (cooking.html) */
 
 :root {
-    --done-bg: #b5e06b;             /* light green for finished timers, banners and Meal Complete */
+    --done-bg: #b5e06b;             
 }
 
-/* Top bar: back arrow, recipe name, settings cog */
+
 .cook-header {
     display: flex;
     align-items: center;
@@ -360,7 +344,7 @@ textarea {
     padding: 22px 12px 12px;
 }
 
-/* the global h1 style has a background band, where we switch it off */
+
 .cook-header h1 {
     flex: 1;
     margin: 0;
@@ -394,7 +378,7 @@ textarea {
     outline: 3px solid var(--accent);
 }
 
-/* Progress: one segment per step */
+
 .progress {
     display: flex;
     gap: 6px;
@@ -413,7 +397,7 @@ textarea {
     background-color: #222;
 }
 
-/* The step text */
+
 .step-text {
     padding: 16px;
     text-align: left;
@@ -430,7 +414,7 @@ textarea {
     line-height: 1.45;
 }
 
-/* Previous / Step n of N / Next */
+
 .step-nav {
     position: fixed;
     inset: auto 0 0;
@@ -460,7 +444,7 @@ textarea {
     padding-bottom: calc(88px + env(safe-area-inset-bottom, 0px));
 }
 
-/* Leave room to scroll the last timer above the fixed bar. */
+
 #cook-body:has(.step-nav) {
     padding-bottom: calc(88px + env(safe-area-inset-bottom, 0px));
 }
@@ -490,7 +474,7 @@ textarea {
     text-align: center;
 }
 
-/* Timers area */
+/* Timers */
 .timers-section {
     margin-top: 16px;
     padding: 12px 16px;
@@ -511,7 +495,7 @@ textarea {
     text-align: center;
 }
 
-/* One timer card */
+
 .timer-card {
     margin-top: 12px;
     padding: 12px 14px;
@@ -543,7 +527,7 @@ textarea {
 
 .timer-time {
     font-size: 32px;
-    font-variant-numeric: tabular-nums;     /* digits are equal width so the numbers don't jiggle */
+    font-variant-numeric: tabular-nums;    
 }
 
 .timer-controls {
@@ -619,7 +603,7 @@ textarea {
     position: fixed;
     top: 10px;
     left: 50%;
-    transform: translateX(-50%);       /* centres a fixed element, as with the nav */
+    transform: translateX(-50%);       
     width: calc(100% - 20px);
     max-width: 460px;
     z-index: 2000;
@@ -644,7 +628,7 @@ textarea {
     font-style: italic;
 }
 
-/* Meal Complete: a full green screen, kept the width of the phone layout */
+/* Meal Complete*/
 .complete-screen {
     position: fixed;
     top: 0;
@@ -699,9 +683,7 @@ textarea {
 }
 
 
-/* =====================================================
-   11. Settings page and the Cooking Style dropdown
-   ===================================================== */
+/* 11. Settings page and the Cooking Style dropdown*/
 
 .title-with-icon {
     display: flex;
@@ -710,7 +692,6 @@ textarea {
     padding: 20px 20px;
 }
 
-/* fieldset groups related controls; we remove its default border */
 .settings-group {
     margin: 0 0 22px;
     padding: 0;
