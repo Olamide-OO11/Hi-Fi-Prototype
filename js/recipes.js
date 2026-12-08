@@ -45,7 +45,7 @@ const starterRecipes = [
     },
     {
         // Steps 1 to 3 are inspired from the mid-fi. Steps 4 to 6 are sample placeholders: so make sure to REPLACE 
-        id: 'spaghetti-bolognese', title: 'Spaghetti Bolognese', image: 'images/spaghetti.jpg', mode: 'steps',
+        id: 'spaghetti-bolognese', title: 'Spaghetti Bolognese', image: 'images/spaghetti.webp', mode: 'steps',
         description: 'Classic family pasta.', servings: '4',
         favourite: true, lastOpened: null,
         steps: [
@@ -68,7 +68,7 @@ const starterRecipes = [
     },
     {
         // The multi-timer example from the mid-fi (Cook Rice 20 min, Prep Chicken 10 min from minute 5, Fry Chicken 12 min from minute 15)
-        id: 'chicken-and-rice', title: 'Chicken and Rice', image: 'images/chicken-rice.jpg', mode: 'timers',
+        id: 'chicken-and-rice', title: 'Chicken and Rice', image: 'images/chicken-rice.webp', mode: 'timers',
         description: 'Rice and pan-fried chicken, timed to run together.', servings: '2',
         favourite: false, lastOpened: null,
         steps: [
