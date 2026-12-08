@@ -20,7 +20,7 @@ const discoverRecipes = [
     { id: 'ramen',     title: 'Ramen',  minutes: 40, image: 'images/ramen.jpg' },
     { id: 'meatballs', title: 'Meatballs',   minutes: 30, image: 'images/meatballs.jpg' },
     { id: 'salmon',  title: 'Salmon & Greens', minutes: 25, image: 'images/salmon.webp' },
-    { id: 'spaghetti-bolognese', title: 'Spaghetti Bolognese', minutes: 45, image: 'images/spaghetti.jpg' },
+    { id: 'spaghetti-bolognese', title: 'Spaghetti Bolognese', minutes: 45, image: 'images/spaghetti.webp' },
     { id: 'burger',    title: 'Burger',   minutes: 25, image: 'images/burger.jpg' },
     { id: 'chicken-curry', title: 'Chicken Curry',   minutes: 45, image: 'images/chicken-curry.jpg' },
     { id: 'beef-stir-fry', title: 'Beef Stir Fry',  minutes: 20, image: 'images/beef-stir-fry.webp' },
