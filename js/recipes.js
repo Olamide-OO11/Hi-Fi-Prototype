@@ -19,15 +19,15 @@ const STORAGE_KEY = 'prepmate-recipes-v2';
 const discoverRecipes = [
     { id: 'ramen',     title: 'Ramen',  minutes: 40, image: 'images/ramen.jpg' },
     { id: 'meatballs', title: 'Meatballs',   minutes: 30, image: 'images/meatballs.jpg' },
-    { id: 'salmon',  title: 'Salmon & Greens', minutes: 25, image: 'images/salmon.jpg' },
+    { id: 'salmon',  title: 'Salmon & Greens', minutes: 25, image: 'images/salmon.webp' },
     { id: 'spaghetti-bolognese', title: 'Spaghetti Bolognese', minutes: 45, image: 'images/spaghetti.jpg' },
     { id: 'burger',    title: 'Burger',   minutes: 25, image: 'images/burger.jpg' },
     { id: 'chicken-curry', title: 'Chicken Curry',   minutes: 45, image: 'images/chicken-curry.jpg' },
-    { id: 'beef-stir-fry', title: 'Beef Stir Fry',  minutes: 20, image: 'images/beef-stir-fry.jpg' },
-    { id: 'veggie-fajitas', title: 'Vegetable Fajitas',   minutes: 30, image: 'images/fajitas.jpg' },
-    { id: 'pancakes',   title: 'Pancakes',     minutes: 20, image: 'images/pancakes.jpg' },
+    { id: 'beef-stir-fry', title: 'Beef Stir Fry',  minutes: 20, image: 'images/beef-stir-fry.webp' },
+    { id: 'veggie-fajitas', title: 'Vegetable Fajitas',   minutes: 30, image: 'images/fajita.jpg' },
+    { id: 'pancakes',   title: 'Pancakes',     minutes: 20, image: 'images/pancakes.webp' },
     { id: 'tomato-soup',title: 'Tomato Soup',    minutes: 35, image: 'images/tomato-soup.jpg' },
-    { id: 'chilli',     title: 'Chilli con Carne',    minutes: 50, image: 'images/chilli.jpg' }
+    { id: 'chilli',     title: 'Chilli con Carne',    minutes: 50, image: 'images/chilli.webp' }
 ];
 
 // Recipes already in the Recipe Book the first time the app opens.
