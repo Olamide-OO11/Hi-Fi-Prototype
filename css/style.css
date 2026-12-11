@@ -223,22 +223,6 @@ button,
 
 /* ---------- 7. Add Recipe ---------- */
 
-.btn-extra {
-
-    width: 100%;
-    padding: 16px;
-    background-color: #d6d6d2;
-    color: var(--text);
-    font-size: 18px;
-    border-radius: var(--radius);
-    font-size: 18px;
-}
-
-.btn-extra:hover {
-    background-color: #eef3fb;
-}
-/*delete above*/
-
 label {
     display: block;
     margin: 0px 0px 14px;
