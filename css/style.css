@@ -5,12 +5,12 @@
     --bg: #f1f1ee;
     --header: #dddcd8;
     --card: #f6f6f3;
-    --line: red; /*#c8c7c2; */
+    --line: #c8c7c2;
     --text: #333;
     --muted: #777; 
     --accent: #0366d6;
     --good: #28a745;  
-    --danger: purple; /* #c0392b; */
+    --danger: #c0392b;
     --radius: 42px; 
 }
 
