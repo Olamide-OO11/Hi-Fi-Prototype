@@ -3,14 +3,14 @@
 /* 1. Variables assignment (colour) */
 :root {
     --bg: #f1f1ee;
-    --header: yellow;/* #dddcd8; */
-    --card: #f6f6f3;
-    --line: #c8c7c2;
-    --text: #333;
-    --muted: #777;
-    --accent: purple; /*#0366d6;*/  
-    --good: #28a745;        
-    --danger: #c0392b;
+    --header: #dddcd8;
+    --card: gold; /*#f6f6f3; */
+    --line: silver; /*#c8c7c2; */
+    --text: green; /*#333; */
+    --muted: blue; /* #777; */
+    --accent: #0366d6;
+    --good: purple; /*#28a745;   */      
+    --danger: yellow; /* #c0392b; */
     --radius: 14px;
 }
 
