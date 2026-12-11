@@ -3,12 +3,12 @@
 /* 1. Variables assignment (colour) */
 :root {
     --bg: #f1f1ee;
-    --header: #dddcd8; 
+    --header: yellow;/* #dddcd8; */
     --card: #f6f6f3;
     --line: #c8c7c2;
     --text: #333;
     --muted: #777;
-    --accent: #0366d6;  
+    --accent: purple; /*#0366d6;*/  
     --good: #28a745;        
     --danger: #c0392b;
     --radius: 14px;
@@ -308,7 +308,7 @@ textarea {
 @media screen and (min-width: 601px) {
 
     html {
-        background-color: blue;/* #e4e4ec;*/
+        background-color: #e4e4ec;
     }
 
     body {
