@@ -78,6 +78,8 @@ button,
     width: 100%;
     padding: 14px;
     margin-top: 16px;
+    background-color: orange; /* delete */
+    
 }
 
 
@@ -279,7 +281,7 @@ textarea {
 .add-step-btn {
     width: 100%;
     padding: 16px;
-    background-color: #d6d6d2;
+    background-color: pink;/*#d6d6d2; */
     color: var(--text);
     font-size: 18px;
     border-radius: var(--radius);
