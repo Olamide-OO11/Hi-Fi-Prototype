@@ -7,6 +7,8 @@ const saveBtn = document.getElementById('save-recipe');
 const saveMessage = document.getElementById('save-message');
 const modeSelect = document.getElementById('recipe-mode');
 const modeHelp = document.getElementById('mode-help');
+//new addition
+const extraButton = document.getElementById('extra-button');
 
 function showTab(name) {
     panelDetails.hidden = name !== 'details';
@@ -88,6 +90,9 @@ function updateModeFields() {
 
 modeSelect.addEventListener('change', updateModeFields);
 addStepBtn.addEventListener('click', addStepCard);
+extraButton.addEventListener('click', function () {  //this line is the new addition
+    alert('Custom button clicked!');
+});
 addStepCard();
 
 function readNumber(card, selector) {
